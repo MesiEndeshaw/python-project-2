@@ -108,13 +108,7 @@ The system is tested to verify that its main functionalities work correctly.
 | 6 | Vacate room | Room availability updated. |
 | 7 | Generate report | Occupancy information displayed. |
 
-# 6. CONCLUSION
-
-The University Dormitory Allocation and Management System is developed to simplify university dormitory administration. By using Python and SQLite, the system provides an organized way to manage student records, dormitory rooms, room allocations, and occupancy reports.
-
-The project helps reduce manual work, improve data accuracy, prevent room overcapacity, and simplify student allocation. It also demonstrates the practical application of Python programming and database management in solving real-world problems.
-
-# 7. REFERENCES
+# 6. REFERENCES
 
 1. Python Software Foundation. *Python 3 Documentation*. https://docs.python.org/3/
 2. Python Software Foundation. *SQLite3 Documentation*. https://docs.python.org/3/library/sqlite3.html

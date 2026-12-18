@@ -1,120 +1,126 @@
 # DEBRE BIRHAN UNIVERSITY
-
 ## COLLEGE OF COMPUTING
-
 ### DEPARTMENT OF INFORMATION SYSTEMS
-
-
 
 # PYTHON PROGRAMMING PROJECT DOCUMENTATION
 
-# UNIVERSITY DORMITORY ALLOCATION AND MANAGEMENT SYSTEM
+## UNIVERSITY DORMITORY ALLOCATION AND MANAGEMENT SYSTEM
 
-
-**Course:** Python Programming
-**Group:** 8
-
-**Submitted To:** Instructor Amdework Asefa
-
-**Submission Date:**
-
----
+**Course:** Python Programming  
+**Group:** 8  
+**Submitted To:** Instructor Amdework Asefa  
+**Submission Date:** December 2026
 
 ## GROUP MEMBERS
 
-| No. | Full Name        | ID Number |
-| --- | ---------------- | --------- |
-| 1   | Meseret Endeshaw | 1802607   |
-| 2   | Meklit Fekadu    | 1802574   |
-| 3   | Mekilit Kifle    | 1802575   |
-| 4   | Abenezer Kibru   | 1802048   |
+| No. | Full Name | ID Number |
+|---|---|---|
+| 1 | Meseret Endeshaw | 1802607 |
+| 2 | Meklit Fekadu | 1802574 |
+| 3 | Mekilit Kifle | 1802575 |
+| 4 | Abenezer Kibru | 1802048 |
 
 ---
 
 # 1. INTRODUCTION
 
-The University Dormitory Allocation and Management System is a Python-based application designed to simplify and improve the management of university student dormitories.
+The University Dormitory Allocation and Management System is a Python-based application developed to simplify university dormitory management. It uses Python and SQLite to manage student information, room details, and allocation records.
 
-The system uses Python programming language and SQLite database technology to manage student information, dormitory rooms, and room allocation records. It provides a menu-driven interface that allows authorized users to register students, view and update student information, manage rooms, allocate students to available rooms, record room vacations, and generate dormitory reports.
-
-The system aims to reduce manual work, improve the organization of dormitory records, and make the student room allocation process more efficient and reliable.
+The system allows administrators to register students, manage dormitory rooms, allocate students to available rooms, record room vacations, and generate reports. It aims to reduce manual work, improve data accuracy, and make dormitory management more efficient.
 
 # 2. PROBLEM STATEMENT
 
-Managing university dormitories manually can create several challenges for dormitory administrators. Keeping student information, room details, and allocation records using paper-based methods can be time-consuming and difficult to maintain.
+Traditional dormitory management using manual records creates several challenges, including:
 
-Some common problems include:
-
-- Difficulty managing a large number of student records.
-- Time-consuming student registration and information searching.
+- Difficulty managing large numbers of student records.
+- Time-consuming registration and information searching.
 - Difficulty identifying available rooms and beds.
-- Possibility of allocating more students than a room's capacity.
-- Difficulty ensuring that students are assigned to rooms according to gender.
-- Challenges in tracking students who have vacated their rooms.
-- Difficulty preparing accurate dormitory occupancy reports.
-- Risk of losing or misplacing manually recorded information.
+- Possibility of exceeding room capacity.
+- Difficulty ensuring gender compatibility during allocation.
+- Challenges in tracking student room vacations.
+- Risk of losing or misplacing records.
 
-To address these problems, the University Dormitory Allocation and Management System is developed to organize student and room information, simplify allocation activities, and maintain allocation records using a computerized database system.
+Therefore, the proposed system provides a computerized solution to improve student information management and room allocation.
 
 # 3. OBJECTIVES OF THE PROJECT
 
 ## 3.1 General Objective
 
-The general objective of this project is to develop a Python-based University Dormitory Allocation and Management System that simplifies student information management, dormitory room management, and student room allocation using an SQLite database.
+To develop a Python-based University Dormitory Allocation and Management System that simplifies student registration, room management, and student room allocation using an SQLite database.
 
 ## 3.2 Specific Objectives
 
-The specific objectives are:
-
-1. To register and store student information in a database.
+1. To register and manage student information.
 2. To view, search, update, and delete student records.
-3. To register and manage dormitory room information.
-4. To display room capacity, occupied beds, and available beds.
-5. To allocate registered students to compatible available rooms.
-6. To prevent students from having multiple active room allocations.
-7. To ensure gender compatibility between students and dormitory rooms.
-8. To record room vacation and maintain allocation history.
-9. To search and view student allocation records.
-10. To generate reports about student registration and dormitory occupancy.
+3. To register and manage dormitory rooms.
+4. To display occupied and available beds.
+5. To allocate students to compatible available rooms.
+6. To prevent room overcapacity and duplicate active allocations.
+7. To record student room vacations.
+8. To maintain allocation history.
+9. To generate dormitory occupancy reports.
 
 # 4. TOOLS AND TECHNOLOGIES
 
-The following tools and technologies are used to develop the University Dormitory Allocation and Management System.
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language used to develop the application. |
+| SQLite | Database used to store student, room, and allocation information. |
+| sqlite3 | Connects Python with the SQLite database. |
+| datetime | Records allocation and vacation dates. |
+| Google Colab / Python Environment | Used to write, execute, and test the program. |
 
-| Tools and Technologies            | Purpose                                                           |
-| --------------------------------- | ----------------------------------------------------------------- |
-| Python                            | Main programming language used to develop the system.             |
-| SQLite                            | Database used to store student, room, and allocation information. |
-| sqlite3                           | Python library used to connect and perform database operations.   |
-| datetime                          | Used to record the date and time of room allocation.              |
-| Google Colab / Python Environment | Used to write, execute, and test Python code.                     |
+# 5. SYSTEM DESIGN AND IMPLEMENTATION
 
-## 4.1 Python
+## 5.1 System Design
 
-Python is the main programming language used to develop the application. It handles the system logic, user input, validation, and menu operations.
+The system uses three main database tables:
 
-## 4.2 SQLite
+| Table | Description |
+|---|---|
+| Students | Stores student information such as ID, name, gender, and department. |
+| Rooms | Stores room number, capacity, and gender classification. |
+| Allocations | Stores student room assignments, allocation dates, and vacation dates. |
 
-SQLite is used as the database management system. It stores information in a database file named `dormitory.db`. The database contains three main tables: Students, Rooms, and Allocations.
+The tables are connected through primary keys and foreign keys.
 
-## 4.3 sqlite3 Library
+## 5.2 System Modules
 
-The `sqlite3` library provides the connection between Python and the SQLite database. It is used to insert, retrieve, update, and delete records.
+The system consists of five main modules:
 
-## 4.4 datetime Library
+1. **Student Management:** Registers, views, searches, updates, and deletes student records.
+2. **Room Management:** Registers rooms and manages room capacity and availability.
+3. **Room Allocation:** Assigns students to available rooms based on capacity and gender compatibility.
+4. **Room Vacation:** Records students leaving their assigned rooms and updates room availability.
+5. **Reporting:** Displays student information, room occupancy, and available beds.
 
-The `datetime` library is used to capture the current date and time when a student is allocated to a dormitory room.
+## 5.3 System Testing
 
-## 4.5 Google Colab / Python Environment
+The system is tested to verify that its main functionalities work correctly.
 
-The Python environment is used to write and execute the program and test its functionalities.
+| No. | Test Case | Expected Result |
+|---|---|---|
+| 1 | Register student | Student registered successfully. |
+| 2 | Register room | Room registered successfully. |
+| 3 | Allocate student | Student assigned to available room. |
+| 4 | Allocate to full room | Allocation rejected. |
+| 5 | Search student | Student information displayed. |
+| 6 | Vacate room | Room availability updated. |
+| 7 | Generate report | Occupancy information displayed. |
 
-# 5. SYSTEM VISION
+# 6. CONCLUSION
 
-The vision of the University Dormitory Allocation and Management System is to provide a simple, organized, and reliable computerized solution for managing university dormitory activities.
+The University Dormitory Allocation and Management System is developed to simplify university dormitory administration. By using Python and SQLite, the system provides an organized way to manage student records, dormitory rooms, room allocations, and occupancy reports.
 
-The system aims to replace time-consuming manual record management with a database-supported application that makes student registration, room management, and room allocation easier.
+The project helps reduce manual work, improve data accuracy, prevent room overcapacity, and simplify student allocation. It also demonstrates the practical application of Python programming and database management in solving real-world problems.
 
-In the future, the system can be expanded with additional features such as a graphical user interface, administrator authentication, online access, automated room allocation, and printable reports.
+# 7. REFERENCES
 
-Ultimately, the system is intended to improve the accuracy, efficiency, and organization of university dormitory management.
+1. Python Software Foundation. *Python 3 Documentation*. https://docs.python.org/3/
+2. Python Software Foundation. *SQLite3 Documentation*. https://docs.python.org/3/library/sqlite3.html
+3. Python Software Foundation. *Datetime Documentation*. https://docs.python.org/3/library/datetime.html
+4. SQLite Consortium. *SQLite Documentation*. https://www.sqlite.org/docs.html
+
+---
+
+**END OF PROJECT DOCUMENTATION**

@@ -46,7 +46,7 @@ Therefore, the proposed system provides a computerized solution to improve stude
 
 ## 3.1 General Objective
 
-To develop a Python-based University Dormitory Allocation and Management System that simplifies student registration, room management, and student room allocation using an SQLite database.
+To develop a Python-based University Dormitory Allocation and Management System.
 
 ## 3.2 Specific Objectives
 
